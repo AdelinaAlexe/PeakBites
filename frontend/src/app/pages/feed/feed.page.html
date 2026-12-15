@@ -1,0 +1,109 @@
+<div class="feed-page">
+  <header class="hero">
+    <h1>Feed trasee gastronomice</h1>
+    <p>Descoperă trasee montane cu cele mai bune opriri culinare.</p>
+  </header>
+
+  @if (auth.isLoggedIn()) {
+    <mat-tab-group class="tabs" [selectedIndex]="tab() === 'mine' ? 1 : 0" (selectedIndexChange)="onTabChange($event)" mat-stretch-tabs animationDuration="0ms">
+      <mat-tab label="Publice" />
+      <mat-tab label="Salvate de mine" />
+    </mat-tab-group>
+  }
+
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  @if (error()) {
+    <div class="message error" role="alert">
+      <mat-icon>cloud_off</mat-icon> {{ error() }}
+      <button mat-button (click)="load()">Reîncearcă</button>
+    </div>
+  }
+
+  <div class="cards">
+    @for (it of items(); track it.id) {
+      <article class="card" [id]="'itinerary-' + it.id">
+        <header>
+          <div>
+            <h2>{{ it.titlu }}</h2>
+            <span class="author"><mat-icon>person</mat-icon> {{ it.autor.nume }}</span>
+          </div>
+          <span class="difficulty" [class]="'difficulty ' + difficultyClass(it.dificultate)">{{ it.dificultate }}</span>
+        </header>
+
+        <p class="desc">{{ it.descriere }}</p>
+
+        <ul class="stats">
+          <li><mat-icon>terrain</mat-icon> {{ it.masiv }}</li>
+          <li><mat-icon>straighten</mat-icon> {{ it.distanta ?? it.distanta_km }} km</li>
+          <li><mat-icon>schedule</mat-icon> {{ it.durata !== undefined ? (it.durata + ' min') : (it.durata_ore + ' h') }}</li>
+          @if (!it.public) {
+            <li><mat-icon>lock</mat-icon> Privat</li>
+          }
+        </ul>
+
+        @if (it.localuri.length) {
+          <div class="stops">
+            @for (l of it.localuri; track l.id) {
+              <span class="stop"><mat-icon>restaurant</mat-icon> {{ l.nume }}</span>
+            }
+          </div>
+        }
+
+        <footer>
+          <button
+            [id]="'like-' + it.id"
+            mat-button
+            class="like"
+            [class.liked]="it.liked_by_me"
+            [attr.aria-pressed]="it.liked_by_me"
+            [attr.aria-label]="(it.liked_by_me ? 'Elimină aprecierea' : 'Apreciază') + ' – ' + it.likes"
+            (click)="like(it)"
+          >
+            <mat-icon>{{ it.liked_by_me ? 'favorite' : 'favorite_border' }}</mat-icon> {{ it.likes }}
+          </button>
+
+          <span class="rating">
+            <app-star-rating [value]="it.medie_note" [readonly]="true" [size]="18" />
+            <small>({{ it.nr_recenzii }})</small>
+          </span>
+
+          <button [id]="'reviews-toggle-' + it.id" mat-button (click)="toggleReviews(it)" [attr.aria-expanded]="expandedId() === it.id">
+            <mat-icon>{{ expandedId() === it.id ? 'expand_less' : 'rate_review' }}</mat-icon> Recenzii
+          </button>
+          @if (tab() === 'mine') {
+            <button [id]="'delete-' + it.id" mat-button color="warn" (click)="deleteItinerary(it)">
+              <mat-icon>delete</mat-icon> Șterge
+            </button>
+          }
+        </footer>
+
+        @if (expandedId() === it.id) {
+          <section class="reviews">
+            @if (auth.isLoggedIn()) {
+              <app-review-form targetType="itinerary" [targetId]="it.id" (added)="loadReviews(it.id)" />
+            } @else {
+              <button mat-stroked-button (click)="askLogin('Autentifică-te ca să lași o recenzie.')">
+                <mat-icon>login</mat-icon> Autentifică-te ca să lași o recenzie
+              </button>
+            }
+            @if (reviews()[it.id]; as s) {
+              <app-review-list [reviews]="s.reviews" />
+            } @else {
+              <mat-progress-bar mode="indeterminate" />
+            }
+          </section>
+        }
+      </article>
+    } @empty {
+      @if (!loading() && !error()) {
+        <div class="message">
+          <mat-icon>hiking</mat-icon>
+          {{ tab() === 'mine' ? 'Nu ai încă trasee salvate.' : 'Nu există încă trasee publice.' }}
+        </div>
+      }
+    }
+  </div>
+</div>

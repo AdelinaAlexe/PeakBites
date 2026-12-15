@@ -1,0 +1,177 @@
+<div class="profile-page">
+  <header class="hero">
+    <mat-icon class="hero-icon">landscape</mat-icon>
+    <h1>{{ auth.user() ? auth.user()!.nume : 'Contul tău PeakBites' }}</h1>
+    <p>{{ auth.user() ? 'Gestionează-ți profilul și preferințele culinare.' : 'Autentifică-te pentru recenzii, aprecieri și trasee salvate.' }}</p>
+  </header>
+
+  @if (auth.user(); as user) {
+    <!-- ===================== LOGGED IN ===================== -->
+    <section class="card" aria-labelledby="profile-title">
+      <div class="user-row">
+        <span class="avatar" aria-hidden="true">{{ user.nume.charAt(0) }}</span>
+        <div class="user-info">
+          <h2 id="profile-title">{{ user.nume }}</h2>
+          <span>{{ user.email }}</span>
+        </div>
+        <span class="role-chip" [class.owner]="user.rol === 'proprietar'">
+          <mat-icon>{{ user.rol === 'proprietar' ? 'storefront' : 'hiking' }}</mat-icon>
+          {{ user.rol === 'proprietar' ? 'Proprietar' : 'Utilizator' }}
+        </span>
+      </div>
+      <button id="logout-btn" mat-stroked-button (click)="logout()">
+        <mat-icon>logout</mat-icon> Logout
+      </button>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      @if (prefsLoading()) {
+        <mat-progress-bar mode="indeterminate" class="loader" />
+      }
+      <h2 id="prefs-title"><mat-icon>restaurant_menu</mat-icon> Preferințe culinare</h2>
+
+      <form [formGroup]="prefsForm" (ngSubmit)="savePreferences()" class="form">
+        <mat-form-field appearance="outline">
+          <mat-label>Buget maxim per masă</mat-label>
+          <input id="pref-buget" matInput type="number" min="0" [max]="maxBuget" formControlName="buget" />
+          <span matTextSuffix>lei</span>
+          @if (prefsForm.controls.buget.invalid) {
+            <mat-error>Buget între 0 și {{ maxBuget }} lei.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Specific culinar preferat</mat-label>
+          <mat-select id="pref-specific" formControlName="specific" multiple>
+            @for (s of specificuri; track s) {
+              <mat-option [value]="s">{{ s }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Altitudine maximă</mat-label>
+          <input id="pref-altitudine" matInput type="number" min="0" [max]="maxAlt" step="1" formControlName="altitudine_max" />
+          <span matTextSuffix>m</span>
+          @if (prefsForm.controls.altitudine_max.invalid) {
+            <mat-error>Număr întreg între 0 și {{ maxAlt }} m.</mat-error>
+          }
+        </mat-form-field>
+
+        @if (prefsError()) {
+          <p class="form-error" role="alert">{{ prefsError() }}</p>
+        }
+
+        <button id="pref-save" mat-flat-button type="submit" [disabled]="prefsBusy() || prefsLoading()">
+          <mat-icon>save</mat-icon> {{ prefsBusy() ? 'Se salvează…' : 'Salvează preferințele' }}
+        </button>
+      </form>
+    </section>
+  } @else {
+    <!-- ===================== LOGGED OUT ===================== -->
+    <section class="card">
+      <mat-tab-group mat-stretch-tabs animationDuration="200ms">
+        <mat-tab label="Autentificare">
+          <form [formGroup]="loginForm" (ngSubmit)="login()" class="form tab-body">
+            <mat-form-field appearance="outline">
+              <mat-label>Email</mat-label>
+              <input id="login-email" matInput type="email" autocomplete="email" formControlName="email" />
+              <mat-icon matPrefix>mail</mat-icon>
+              @if (loginForm.controls.email.hasError('required')) {
+                <mat-error>Emailul este obligatoriu.</mat-error>
+              } @else if (loginForm.controls.email.hasError('email')) {
+                <mat-error>Format de email invalid.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Parolă</mat-label>
+              <input id="login-password" matInput [type]="hidePassword() ? 'password' : 'text'" autocomplete="current-password" formControlName="parola" />
+              <mat-icon matPrefix>lock</mat-icon>
+              <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())" [attr.aria-label]="hidePassword() ? 'Arată parola' : 'Ascunde parola'">
+                <mat-icon>{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+              </button>
+              @if (loginForm.controls.parola.hasError('required')) {
+                <mat-error>Parola este obligatorie.</mat-error>
+              } @else if (loginForm.controls.parola.hasError('minlength')) {
+                <mat-error>Minim 6 caractere.</mat-error>
+              }
+            </mat-form-field>
+
+            @if (loginError()) {
+              <p class="form-error" role="alert"><mat-icon>error</mat-icon> {{ loginError() }}</p>
+            }
+
+            <button id="login-submit" mat-flat-button type="submit" [disabled]="loginBusy()">
+              <mat-icon>login</mat-icon> {{ loginBusy() ? 'Se autentifică…' : 'Autentificare' }}
+            </button>
+
+            @if (useMock) {
+              <div class="demo">
+                <span>Conturi demo (mock):</span>
+                <button id="demo-user" mat-button type="button" (click)="fillDemo('demo@peakbites.ro', 'demo123')">Utilizator</button>
+                <button id="demo-owner" mat-button type="button" (click)="fillDemo('owner@peakbites.ro', 'owner123')">Proprietar</button>
+              </div>
+            }
+          </form>
+        </mat-tab>
+
+        <mat-tab label="Înregistrare">
+          <form [formGroup]="registerForm" (ngSubmit)="register()" class="form tab-body">
+            <mat-form-field appearance="outline">
+              <mat-label>Nume</mat-label>
+              <input id="register-name" matInput autocomplete="name" formControlName="nume" />
+              <mat-icon matPrefix>person</mat-icon>
+              @if (registerForm.controls.nume.invalid) {
+                <mat-error>Numele trebuie să aibă 2–50 de caractere.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Email</mat-label>
+              <input id="register-email" matInput type="email" autocomplete="email" formControlName="email" />
+              <mat-icon matPrefix>mail</mat-icon>
+              @if (registerForm.controls.email.invalid) {
+                <mat-error>Introdu un email valid.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Parolă</mat-label>
+              <input id="register-password" matInput type="password" autocomplete="new-password" formControlName="parola" />
+              <mat-icon matPrefix>lock</mat-icon>
+              @if (registerForm.controls.parola.invalid) {
+                <mat-error>Minim 6 caractere.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Confirmă parola</mat-label>
+              <input id="register-confirm" matInput type="password" autocomplete="new-password" formControlName="confirmare" />
+              <mat-icon matPrefix>lock_reset</mat-icon>
+            </mat-form-field>
+            @if (registerForm.hasError('mismatch') && registerForm.controls.confirmare.touched) {
+              <p class="form-error">Parolele nu coincid.</p>
+            }
+
+            <div class="role-select">
+              <span id="role-label">Tip cont</span>
+              <mat-button-toggle-group id="register-role" formControlName="rol" aria-labelledby="role-label">
+                <mat-button-toggle value="utilizator"><mat-icon>hiking</mat-icon> Utilizator</mat-button-toggle>
+                <mat-button-toggle value="proprietar"><mat-icon>storefront</mat-icon> Proprietar</mat-button-toggle>
+              </mat-button-toggle-group>
+            </div>
+
+            @if (registerError()) {
+              <p class="form-error" role="alert"><mat-icon>error</mat-icon> {{ registerError() }}</p>
+            }
+
+            <button id="register-submit" mat-flat-button type="submit" [disabled]="registerBusy()">
+              <mat-icon>person_add</mat-icon> {{ registerBusy() ? 'Se creează contul…' : 'Creează cont' }}
+            </button>
+          </form>
+        </mat-tab>
+      </mat-tab-group>
+    </section>
+  }
+</div>

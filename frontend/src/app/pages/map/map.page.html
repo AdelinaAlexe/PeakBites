@@ -1,0 +1,142 @@
+<div #mapViewNode class="map-view"></div>
+
+@if (selectedLocal(); as attrs) {
+  <app-local-details [attributes]="attrs" (closed)="selectedLocal.set(null)" />
+}
+
+<button
+  id="filters-toggle"
+  class="panel-toggle"
+  mat-fab
+  extended
+  (click)="togglePanel()"
+  [attr.aria-expanded]="panelOpen()"
+  aria-controls="filters-panel"
+>
+  <mat-icon>{{ panelOpen() ? 'close' : 'tune' }}</mat-icon>
+  {{ panelOpen() ? 'Închide' : 'Filtre' }}
+</button>
+
+@if (panelOpen()) {
+  <aside id="filters-panel" class="panel" aria-label="Straturi și filtre">
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" class="loader" />
+    }
+
+    <section>
+      <h2><mat-icon>layers</mat-icon> Straturi</h2>
+      @for (l of layerToggles(); track l.key) {
+        <mat-checkbox
+          [id]="'layer-' + l.key"
+          [checked]="l.visible"
+          (change)="toggleLayer(l.key, $event.checked)"
+        >
+          {{ l.label }}
+        </mat-checkbox>
+      }
+    </section>
+
+    <section>
+      <h2><mat-icon>filter_alt</mat-icon> Filtre localuri</h2>
+      <form [formGroup]="form" (ngSubmit)="applyFilters()" class="filters">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Tip local</mat-label>
+          <mat-select id="filter-tip" formControlName="tipuri" multiple>
+            @for (t of tipuri; track t) {
+              <mat-option [value]="t">{{ t }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Specific culinar</mat-label>
+          <mat-select id="filter-specific" formControlName="specific">
+            <mat-option [value]="null">Oricare</mat-option>
+            @for (s of specificuri; track s) {
+              <mat-option [value]="s">{{ s }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Masiv montan</mat-label>
+          <mat-select id="filter-masiv" formControlName="masiv">
+            <mat-option [value]="null">Oricare</mat-option>
+            @for (m of masive; track m) {
+              <mat-option [value]="m">{{ m }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Altitudine maximă</mat-label>
+          <input id="filter-altitudine" matInput type="number" min="0" [max]="maxAlt" step="1" formControlName="altitudineMax" />
+          <span matTextSuffix>m</span>
+          @if (form.controls.altitudineMax.invalid) {
+            <mat-error>Valoare între 0 și {{ maxAlt }} m (număr întreg)</mat-error>
+          }
+        </mat-form-field>
+
+        @if (status(); as s) {
+          <div class="status" [class]="'status ' + s.kind" role="status" aria-live="polite">
+            <mat-icon>{{ s.kind === 'info' ? 'check_circle' : s.kind === 'empty' ? 'search_off' : 'error' }}</mat-icon>
+            {{ s.text }}
+          </div>
+        }
+
+        <div class="actions">
+          <button id="filters-reset" mat-stroked-button type="button" (click)="resetFilters()">
+            <mat-icon>restart_alt</mat-icon> Resetează
+          </button>
+          <button id="filters-apply" mat-flat-button type="submit" [disabled]="loading()">
+            <mat-icon>search</mat-icon> Aplică
+          </button>
+        </div>
+      </form>
+    </section>
+  </aside>
+}
+
+<button class="route-toggle" mat-fab extended (click)="routePanelOpen.set(!routePanelOpen())">
+  <mat-icon>alt_route</mat-icon> {{ routePanelOpen() ? 'Ascunde traseu' : 'Traseu nou' }}
+</button>
+
+@if (routePanelOpen()) {
+  <aside class="route-panel" aria-label="Traseu nou">
+    <h2><mat-icon>alt_route</mat-icon> Traseu nou</h2>
+    <p class="route-help">Adaugă localuri din listă sau activează selecția pe hartă.</p>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Adaugă local</mat-label>
+      <mat-select (selectionChange)="addLocalStop($event.value); $event.source.value = ''">
+        @for (l of localuri(); track l.id) { <mat-option [value]="l.id">{{ l.nume }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+    <button mat-stroked-button type="button" (click)="mapPickMode.set(!mapPickMode())" [class.active]="mapPickMode()">
+      <mat-icon>add_location_alt</mat-icon> {{ mapPickMode() ? 'Clic pe hartă…' : 'Adaugă punct de pe hartă' }}
+    </button>
+    @if (stops().length) {
+      <ol class="route-stops">
+        @for (s of stops(); track $index; let i = $index) {
+          <li>
+            <span class="stop-number">{{ i + 1 }}</span><span class="stop-name"><small>{{ i === 0 ? 'Plecare' : i === stops().length - 1 ? 'Destinație' : 'Oprire' }}</small>{{ s.nume }}</span>
+            <button mat-icon-button aria-label="Mută în sus" [disabled]="i === 0" (click)="moveStop(i, -1)"><mat-icon>keyboard_arrow_up</mat-icon></button>
+            <button mat-icon-button aria-label="Mută în jos" [disabled]="i === stops().length - 1" (click)="moveStop(i, 1)"><mat-icon>keyboard_arrow_down</mat-icon></button>
+            <button mat-icon-button aria-label="Șterge oprirea" (click)="removeStop(i)"><mat-icon>close</mat-icon></button>
+          </li>
+        }
+      </ol>
+    }
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Titlul traseului</mat-label><input matInput [value]="routeTitle()" (input)="routeTitle.set($any($event.target).value)" />
+    </mat-form-field>
+    @if (routeError()) { <p class="route-error" role="alert">{{ routeError() }}</p> }
+    @if (routeDone()) { <div class="route-stats"><span>{{ routeDistance() }} km</span><span>~ {{ routeDuration() }} min</span></div> }
+    <div class="route-actions">
+      <button mat-stroked-button type="button" (click)="clearRoute()"><mat-icon>delete_sweep</mat-icon> Golește</button>
+      <button mat-flat-button type="button" [disabled]="routeBusy()" (click)="calculateRoute()"><mat-icon>route</mat-icon> Calculează</button>
+    </div>
+    <button class="save-route" mat-flat-button type="button" [disabled]="!routeDone() || routeBusy()" (click)="saveRoute()">
+      <mat-icon>bookmark_add</mat-icon> Salvează traseu
+    </button>
+  </aside>
+}

@@ -1,21 +1,25 @@
 # PeakBites Frontend
 
-Angular SPA with Angular Material and ArcGIS Maps SDK for JavaScript (`@arcgis/core`).
+## Rulare locală
 
-## Structure
-
-```
-frontend/src/
-├── app/
-│   ├── components/     # shared UI components
-│   ├── pages/          # map, feed, profile, login, signup, itinerary-planner,
-│   │                   # my-itineraries, owner-panel, admin-panel, dashboard
-│   ├── services/       # API and ArcGIS services
-│   ├── guards/         # route guards (auth, roles)
-│   ├── interceptors/   # JWT interceptor
-│   └── models/         # TypeScript interfaces
-├── assets/
-└── environments/
+```bash
+npm install
+ng serve
 ```
 
-Angular config files (`angular.json`, `package.json`, `tsconfig*.json`) are generated with the Angular CLI inside this folder.
+Aplicația pornește la <http://localhost:4200>. Pentru build:
+
+```bash
+npm run build
+```
+
+## Mod demo
+
+Aplicația rulează implicit cu `useMockApi: true` în `src/environments/environment.ts`. Datele API demo sunt păstrate local în browser. Conturi de test:
+
+- `demo@peakbites.ro` / `demo123`
+- `owner@peakbites.ro` / `owner123`
+
+## Backend Flask și ArcGIS Online
+
+Pornește backend-ul Flask, apoi setează `useMockApi: false` și completează `apiUrl`, `arcgisApiKey` și `layers.localuriUrl`, `layers.zoneUrl`, `layers.traseeUrl` în `src/environments/environment.ts`.

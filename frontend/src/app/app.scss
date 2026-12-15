@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.app-content {
+  position: fixed;
+  inset: 0 0 var(--nav-height) 0;
+  overflow: auto;
+}

@@ -1,0 +1,51 @@
+<aside id="local-details" class="details" aria-label="Detalii local">
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" class="loader" />
+  }
+
+  <header>
+    <div>
+      <span class="type-chip">{{ attr(F.tipLocal) }}</span>
+      <h2>{{ attr(F.nume) }}</h2>
+    </div>
+    <button id="local-details-close" mat-icon-button aria-label="Închide detaliile" (click)="closed.emit()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </header>
+
+  <dl class="facts">
+    <div><dt><mat-icon>restaurant</mat-icon> Specific</dt><dd>{{ attr(F.specificCulinar) }}</dd></div>
+    <div><dt><mat-icon>terrain</mat-icon> Masiv</dt><dd>{{ attr(F.masiv) }}</dd></div>
+    <div><dt><mat-icon>height</mat-icon> Altitudine</dt><dd>{{ attr(F.altitudine) }} m</dd></div>
+  </dl>
+
+  @if (summary(); as s) {
+    <div class="score">
+      <span class="avg">{{ s.total ? s.medie.toFixed(1) : '–' }}</span>
+      <div>
+        <app-star-rating [value]="s.medie" [readonly]="true" [size]="20" />
+        <small>{{ s.total }} {{ s.total === 1 ? 'recenzie' : 'recenzii' }}</small>
+      </div>
+    </div>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <section>
+    <h3>Lasă o recenzie</h3>
+    @if (auth.isLoggedIn()) {
+      <app-review-form targetType="local" [targetId]="targetId()" (added)="load()" />
+    } @else {
+      <a id="local-details-login" mat-stroked-button routerLink="/profil">
+        <mat-icon>login</mat-icon> Autentifică-te ca să lași o recenzie
+      </a>
+    }
+  </section>
+
+  <section>
+    <h3>Recenzii</h3>
+    <app-review-list [reviews]="summary()?.reviews ?? []" />
+  </section>
+</aside>

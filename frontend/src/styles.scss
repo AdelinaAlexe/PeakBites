@@ -1,0 +1,72 @@
+// Include theming for Angular Material with `mat.theme()`.
+// Learn more at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+:root {
+  --nav-height: 68px;
+  --pb-primary: #2e7d50;
+  --pb-primary-soft: rgba(46, 125, 80, 0.16);
+  --pb-muted: #5f6f66;
+}
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: (plain-family: 'Inter, Roboto, sans-serif', brand-family: 'Outfit, Roboto, sans-serif'),
+      density: 0,
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+// Shared placeholder layout (Feed / Profil — populated in Task 7)
+.placeholder-page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+  background: linear-gradient(160deg, #eef6f0 0%, #fdf6ec 100%);
+
+  h1 {
+    margin: 8px 0 0;
+    font-family: Outfit, Roboto, sans-serif;
+    font-size: 2rem;
+    color: #1f3d2b;
+  }
+
+  p {
+    margin: 0;
+    max-width: 360px;
+    color: var(--pb-muted);
+  }
+
+  .placeholder-icon {
+    width: 72px;
+    height: 72px;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--pb-primary);
+    background: var(--pb-primary-soft);
+  }
+}

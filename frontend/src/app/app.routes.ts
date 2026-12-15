@@ -1,0 +1,21 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'harta', pathMatch: 'full' },
+  {
+    path: 'harta',
+    title: 'Hartă | PeakBites',
+    loadComponent: () => import('./pages/map/map.page').then((m) => m.MapPage),
+  },
+  {
+    path: 'feed',
+    title: 'Feed | PeakBites',
+    loadComponent: () => import('./pages/feed/feed.page').then((m) => m.FeedPage),
+  },
+  {
+    path: 'profil',
+    title: 'Profil | PeakBites',
+    loadComponent: () => import('./pages/profile/profile.page').then((m) => m.ProfilePage),
+  },
+  { path: '**', redirectTo: 'harta' },
+];
