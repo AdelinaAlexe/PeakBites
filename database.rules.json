@@ -4,16 +4,16 @@
     ".read": false,
     ".write": false,
     "utilizatori": {
-      ".indexOn": ["email", "role"]
+      ".indexOn": ["email", "rol"]
     },
     "localuri": {
-      ".indexOn": ["owner_id", "tip", "masiv"]
+      ".indexOn": ["owner_id", "tip_local", "masiv"]
     },
     "trasee": {
-      ".indexOn": ["user_id", "is_public"]
+      ".indexOn": ["autor/id", "public"]
     },
     "recenzii": {
-      ".indexOn": ["user_id", "local_id", "traseu_id"]
+      ".indexOn": ["user_id", "target_id"]
     },
     "propuneri": {
       ".indexOn": ["owner_id", "status"]

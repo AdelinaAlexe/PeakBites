@@ -32,7 +32,9 @@ class FirebaseService:
     def _to_list(data):
         if not data:
             return []
-        return [{**value, 'id': key} for key, value in data.items()]
+        # Firebase returns a list when the keys are consecutive numbers (e.g. ArcGIS ObjectIDs)
+        items = enumerate(data) if isinstance(data, list) else data.items()
+        return [{**value, 'id': str(key)} for key, value in items if value is not None]
 
     # ============= GENERIC =============
 
