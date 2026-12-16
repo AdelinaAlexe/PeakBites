@@ -9,8 +9,7 @@ import json
 import os
 from datetime import datetime, timezone
 
-import bcrypt
-
+from services.auth_service import hash_password
 from services.firebase_service import LOCALURI, PREFERINTE, UTILIZATORI, FirebaseService
 
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'localuri.json')
@@ -42,7 +41,7 @@ def seed_admin(fb):
     data = {
         'nume': 'Administrator',
         'email': email,
-        'parola_hash': bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode(),
+        'parola_hash': hash_password(password),
         'rol': 'admin',
     }
     existing = fb.get_user_by_email(email)

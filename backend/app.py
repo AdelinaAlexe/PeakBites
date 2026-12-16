@@ -4,20 +4,25 @@ from flask_jwt_extended import JWTManager
 from werkzeug.exceptions import HTTPException
 
 from config import Config
+from routes.auth_routes import auth_bp
 from services.firebase_service import UTILIZATORI, FirebaseService
 
 
-def create_app():
-    Config.validate()
+def create_app(firebase=None):
+    """firebase: optional replacement for FirebaseService (used by the tests)."""
+    if firebase is None:
+        Config.validate()
 
     app = Flask(__name__)
     app.config.from_object(Config)
 
     CORS(app, resources={r'/api/*': {'origins': 'http://localhost:4200'}})
-    JWTManager(app)
+    register_jwt_errors(JWTManager(app))
 
     # one shared instance, routes read it from current_app.extensions['firebase']
-    app.extensions['firebase'] = FirebaseService()
+    app.extensions['firebase'] = firebase or FirebaseService()
+
+    app.register_blueprint(auth_bp)
 
     @app.get('/api/health')
     def health():
@@ -33,6 +38,23 @@ def create_app():
         return jsonify(error=error.description), error.code
 
     return app
+
+
+def register_jwt_errors(jwt):
+    """Token errors in the same { error } format as the rest of the API."""
+    message = 'Autentificare necesară sau token invalid.'
+
+    @jwt.unauthorized_loader
+    def missing_token(_reason):
+        return jsonify(error=message), 401
+
+    @jwt.invalid_token_loader
+    def invalid_token(_reason):
+        return jsonify(error=message), 401
+
+    @jwt.expired_token_loader
+    def expired_token(_header, _payload):
+        return jsonify(error='Sesiunea a expirat. Autentifică-te din nou.'), 401
 
 
 if __name__ == '__main__':
