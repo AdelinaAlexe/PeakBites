@@ -11,18 +11,12 @@ import json
 import math
 import os
 
+from models.constants import DIFICULTATI, MASIVE, MAX_ALTITUDINE, SPECIFICURI_CULINARE, TIPURI_LOCAL
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 OUT_DIR = os.path.join(DATA_DIR, 'geojson')
 
-# same values as frontend/src/app/models/local.model.ts and api.models.ts
-TIPURI_LOCAL = {'Restaurant', 'Cabană', 'Cafenea', 'Fast-food'}
-SPECIFICURI_CULINARE = {
-    'Tradițional românesc', 'Ardelenesc', 'Pescăresc', 'Vegetarian', 'Internațional', 'Grill', 'Patiserie',
-}
-MASIVE = {'Bucegi', 'Făgăraș', 'Piatra Craiului', 'Retezat', 'Apuseni', 'Ceahlău', 'Rodnei', 'Parâng'}
-DIFICULTATI = {'Ușor', 'Mediu', 'Dificil'}
-MAX_ALTITUDINE = 2544
 
 # Romania's bounding box, to catch swapped or mistyped coordinates
 LNG_RANGE = (20.2, 29.7)
