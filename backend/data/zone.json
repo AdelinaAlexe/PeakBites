@@ -1,0 +1,10 @@
+[
+  { "nume": "Bucegi", "center": [25.48, 45.40], "radius": [0.10, 0.10] },
+  { "nume": "Făgăraș", "center": [24.65, 45.60], "radius": [0.38, 0.07] },
+  { "nume": "Piatra Craiului", "center": [25.24, 45.53], "radius": [0.11, 0.06] },
+  { "nume": "Retezat", "center": [22.88, 45.36], "radius": [0.16, 0.08] },
+  { "nume": "Apuseni", "center": [22.75, 46.58], "radius": [0.22, 0.20] },
+  { "nume": "Ceahlău", "center": [25.95, 46.97], "radius": [0.07, 0.06] },
+  { "nume": "Rodnei", "center": [24.75, 47.58], "radius": [0.30, 0.08] },
+  { "nume": "Parâng", "center": [23.55, 45.38], "radius": [0.15, 0.07] }
+]

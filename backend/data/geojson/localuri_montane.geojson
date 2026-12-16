@@ -1,0 +1,600 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.4636,
+          45.4047
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Babele",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Bucegi",
+        "altitudine": 2206
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.4564,
+          45.4453
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Omu",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Bucegi",
+        "altitudine": 2505
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.6172,
+          45.6036
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Bâlea Lac",
+        "tip_local": "Cabană",
+        "specific_culinar": "Pescăresc",
+        "masiv": "Făgăraș",
+        "altitudine": 2034
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2597,
+          45.5408
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Curmătura",
+        "tip_local": "Cabană",
+        "specific_culinar": "Ardelenesc",
+        "masiv": "Piatra Craiului",
+        "altitudine": 1470
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.8936,
+          45.3889
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Pietrele",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Retezat",
+        "altitudine": 1480
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.9539,
+          46.975
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Dochia",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Ceahlău",
+        "altitudine": 1750
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.5328,
+          45.3561
+        ]
+      },
+      "properties": {
+        "nume": "Restaurant Telecabina Sinaia",
+        "tip_local": "Restaurant",
+        "specific_culinar": "Internațional",
+        "masiv": "Bucegi",
+        "altitudine": 1400
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.7339,
+          46.5975
+        ]
+      },
+      "properties": {
+        "nume": "Cafeneaua Padiș",
+        "tip_local": "Cafenea",
+        "specific_culinar": "Patiserie",
+        "masiv": "Apuseni",
+        "altitudine": 1280
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.485,
+          45.4155
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Caraiman",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Bucegi",
+        "altitudine": 2025
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.495,
+          45.39
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Piatra Arsă",
+        "tip_local": "Cabană",
+        "specific_culinar": "Grill",
+        "masiv": "Bucegi",
+        "altitudine": 1950
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.465,
+          45.458
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Mălăiești",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Bucegi",
+        "altitudine": 1720
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.611,
+          45.625
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Bâlea Cascadă",
+        "tip_local": "Cabană",
+        "specific_culinar": "Ardelenesc",
+        "masiv": "Făgăraș",
+        "altitudine": 1234
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.76,
+          45.599
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Podragu",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Făgăraș",
+        "altitudine": 2136
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.5458,
+          45.6122
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Negoiu",
+        "tip_local": "Cabană",
+        "specific_culinar": "Ardelenesc",
+        "masiv": "Făgăraș",
+        "altitudine": 1546
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.619,
+          45.603
+        ]
+      },
+      "properties": {
+        "nume": "Bistro Bâlea",
+        "tip_local": "Fast-food",
+        "specific_culinar": "Grill",
+        "masiv": "Făgăraș",
+        "altitudine": 2040
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.1667,
+          45.5
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Plaiul Foii",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Piatra Craiului",
+        "altitudine": 849
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.205,
+          45.555
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Garofița",
+        "tip_local": "Cabană",
+        "specific_culinar": "Vegetarian",
+        "masiv": "Piatra Craiului",
+        "altitudine": 1450
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.315,
+          45.565
+        ]
+      },
+      "properties": {
+        "nume": "Han Zărnești",
+        "tip_local": "Restaurant",
+        "specific_culinar": "Ardelenesc",
+        "masiv": "Piatra Craiului",
+        "altitudine": 750
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.8844,
+          45.3825
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Gențiana",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Retezat",
+        "altitudine": 1670
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.9417,
+          45.3083
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Buta",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Retezat",
+        "altitudine": 1580
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.89,
+          45.405
+        ]
+      },
+      "properties": {
+        "nume": "Popasul Carnic",
+        "tip_local": "Restaurant",
+        "specific_culinar": "Grill",
+        "masiv": "Retezat",
+        "altitudine": 1330
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.73,
+          46.5985
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Padiș",
+        "tip_local": "Cabană",
+        "specific_culinar": "Ardelenesc",
+        "masiv": "Apuseni",
+        "altitudine": 1280
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.793,
+          46.755
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Vlădeasa",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Apuseni",
+        "altitudine": 1430
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.75,
+          46.475
+        ]
+      },
+      "properties": {
+        "nume": "Restaurant Arieșeni",
+        "tip_local": "Restaurant",
+        "specific_culinar": "Ardelenesc",
+        "masiv": "Apuseni",
+        "altitudine": 950
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.995,
+          46.966
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Fântânele",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Ceahlău",
+        "altitudine": 1220
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.92,
+          46.995
+        ]
+      },
+      "properties": {
+        "nume": "Restaurant Durău",
+        "tip_local": "Restaurant",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Ceahlău",
+        "altitudine": 800
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.985,
+          46.935
+        ]
+      },
+      "properties": {
+        "nume": "Cafeneaua Izvorul Muntelui",
+        "tip_local": "Cafenea",
+        "specific_culinar": "Patiserie",
+        "masiv": "Ceahlău",
+        "altitudine": 797
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.812,
+          47.656
+        ]
+      },
+      "properties": {
+        "nume": "Restaurant Borșa",
+        "tip_local": "Restaurant",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Rodnei",
+        "altitudine": 850
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.855,
+          47.615
+        ]
+      },
+      "properties": {
+        "nume": "Cafeneaua Prislop",
+        "tip_local": "Cafenea",
+        "specific_culinar": "Patiserie",
+        "masiv": "Rodnei",
+        "altitudine": 1416
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.95,
+          47.523
+        ]
+      },
+      "properties": {
+        "nume": "Popasul Rotunda",
+        "tip_local": "Fast-food",
+        "specific_culinar": "Grill",
+        "masiv": "Rodnei",
+        "altitudine": 1271
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.73,
+          47.64
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Puzdrele",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Rodnei",
+        "altitudine": 1600
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.48,
+          45.38
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Rusu",
+        "tip_local": "Cabană",
+        "specific_culinar": "Tradițional românesc",
+        "masiv": "Parâng",
+        "altitudine": 1168
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.49,
+          45.37
+        ]
+      },
+      "properties": {
+        "nume": "Restaurant Telescaun Parâng",
+        "tip_local": "Restaurant",
+        "specific_culinar": "Internațional",
+        "masiv": "Parâng",
+        "altitudine": 1600
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.615,
+          45.359
+        ]
+      },
+      "properties": {
+        "nume": "Cabana Groapa Seacă",
+        "tip_local": "Cabană",
+        "specific_culinar": "Grill",
+        "masiv": "Parâng",
+        "altitudine": 1150
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.638,
+          45.42
+        ]
+      },
+      "properties": {
+        "nume": "Bistro Obârșia Lotrului",
+        "tip_local": "Fast-food",
+        "specific_culinar": "Grill",
+        "masiv": "Parâng",
+        "altitudine": 1350
+      }
+    }
+  ]
+}

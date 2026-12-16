@@ -1,0 +1,62 @@
+[
+  {
+    "nume": "Bușteni - Caraiman - Babele - Omu",
+    "masiv": "Bucegi",
+    "dificultate": "Dificil",
+    "puncte": [[25.5370, 45.4150], [25.4850, 45.4155], [25.4636, 45.4047], [25.4564, 45.4453]]
+  },
+  {
+    "nume": "Sinaia - Piatra Arsă - Babele",
+    "masiv": "Bucegi",
+    "dificultate": "Mediu",
+    "puncte": [[25.5328, 45.3561], [25.4950, 45.3900], [25.4636, 45.4047]]
+  },
+  {
+    "nume": "Bâlea Cascadă - Bâlea Lac",
+    "masiv": "Făgăraș",
+    "dificultate": "Mediu",
+    "puncte": [[24.6110, 45.6250], [24.6150, 45.6140], [24.6172, 45.6036]]
+  },
+  {
+    "nume": "Bâlea Lac - Vârful Negoiu - Cabana Negoiu",
+    "masiv": "Făgăraș",
+    "dificultate": "Dificil",
+    "puncte": [[24.6172, 45.6036], [24.5617, 45.5867], [24.5458, 45.6122]]
+  },
+  {
+    "nume": "Zărnești - Prăpăstii - Curmătura",
+    "masiv": "Piatra Craiului",
+    "dificultate": "Ușor",
+    "puncte": [[25.3150, 45.5650], [25.2900, 45.5500], [25.2597, 45.5408]]
+  },
+  {
+    "nume": "Carnic - Pietrele - Lacul Bucura",
+    "masiv": "Retezat",
+    "dificultate": "Mediu",
+    "puncte": [[22.8900, 45.4050], [22.8936, 45.3889], [22.8844, 45.3825], [22.8740, 45.3600]]
+  },
+  {
+    "nume": "Durău - Dochia - Fântânele",
+    "masiv": "Ceahlău",
+    "dificultate": "Mediu",
+    "puncte": [[25.9200, 46.9950], [25.9539, 46.9750], [25.9950, 46.9660]]
+  },
+  {
+    "nume": "Padiș - Cetățile Ponorului",
+    "masiv": "Apuseni",
+    "dificultate": "Ușor",
+    "puncte": [[22.7300, 46.5985], [22.7400, 46.5900], [22.7470, 46.5810]]
+  },
+  {
+    "nume": "Pasul Prislop - Cabana Puzdrele",
+    "masiv": "Rodnei",
+    "dificultate": "Mediu",
+    "puncte": [[24.8550, 47.6150], [24.7900, 47.6250], [24.7300, 47.6400]]
+  },
+  {
+    "nume": "Cabana Rusu - Vârful Parângul Mare",
+    "masiv": "Parâng",
+    "dificultate": "Dificil",
+    "puncte": [[23.4800, 45.3800], [23.5100, 45.3600], [23.5420, 45.3420]]
+  }
+]
