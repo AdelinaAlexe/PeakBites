@@ -104,11 +104,11 @@ export class MapLayersService {
       source: generateMockLocaluri().map(
         (p) => new Graphic({ geometry: new Point({ longitude: p.lon, latitude: p.lat }), attributes: p.attributes }),
       ),
-      objectIdField: 'ObjectID',
+      objectIdField: F.id,
       geometryType: 'point',
       spatialReference: WGS84,
       fields: [
-        { name: 'ObjectID', type: 'oid' },
+        { name: F.id, type: 'oid' },
         { name: F.nume, type: 'string', alias: 'Nume' },
         { name: F.tipLocal, type: 'string', alias: 'Tip local' },
         { name: F.specificCulinar, type: 'string', alias: 'Specific culinar' },
@@ -123,11 +123,11 @@ export class MapLayersService {
       source: generateMockZone().map(
         (z) => new Graphic({ geometry: new Polygon({ rings: z.rings, spatialReference: WGS84 }), attributes: z.attributes }),
       ),
-      objectIdField: 'ObjectID',
+      objectIdField: 'ObjectId',
       geometryType: 'polygon',
       spatialReference: WGS84,
       fields: [
-        { name: 'ObjectID', type: 'oid' },
+        { name: 'ObjectId', type: 'oid' },
         { name: 'nume', type: 'string' },
       ],
     };
@@ -138,11 +138,11 @@ export class MapLayersService {
       source: generateMockTrasee().map(
         (t) => new Graphic({ geometry: new Polyline({ paths: t.paths, spatialReference: WGS84 }), attributes: t.attributes }),
       ),
-      objectIdField: 'ObjectID',
+      objectIdField: 'ObjectId',
       geometryType: 'polyline',
       spatialReference: WGS84,
       fields: [
-        { name: 'ObjectID', type: 'oid' },
+        { name: 'ObjectId', type: 'oid' },
         { name: 'nume', type: 'string' },
         { name: 'dificultate', type: 'string' },
       ],

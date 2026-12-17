@@ -1,7 +1,7 @@
 /** Field names of the Localuri_Montane layer. Change here if the AGOL schema differs. */
 export const LOCAL_FIELDS = {
   /** Unique id of a local; stored in Firebase as `arcgis_objectid` and used as review `target_id`. */
-  id: 'ObjectID',
+  id: 'ObjectId',
   nume: 'nume',
   tipLocal: 'tip_local',
   specificCulinar: 'specific_culinar',
@@ -43,7 +43,7 @@ export interface LocalFilters {
 }
 
 export interface LocalAttributes {
-  ObjectID: number;
+  ObjectId: number;
   nume: string;
   tip_local: string;
   specific_culinar: string;

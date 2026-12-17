@@ -2,7 +2,7 @@
  * MOCK data used while the real ArcGIS Online layer URLs are not available.
  * Delete/ignore once `environment.layers.*Url` are filled in.
  */
-import { LocalAttributes, MASIVE, SPECIFICURI_CULINARE, TIPURI_LOCAL } from '../models/local.model';
+import { LOCAL_FIELDS, LocalAttributes, MASIVE, SPECIFICURI_CULINARE, TIPURI_LOCAL } from '../models/local.model';
 
 /** Approximate centers [lon, lat] and altitude range for each massif. */
 const MASIV_INFO: Record<string, { center: [number, number]; alt: [number, number] }> = {
@@ -49,7 +49,7 @@ export function generateMockLocaluri(count = 28): MockPoint[] {
       lon: info.center[0] + (r() - 0.5) * 0.3,
       lat: info.center[1] + (r() - 0.5) * 0.2,
       attributes: {
-        ObjectID: i + 1,
+        [LOCAL_FIELDS.id]: i + 1,
         nume: `${pick(PREFIX[tip])} ${pick(SUFFIX)}`,
         tip_local: tip,
         specific_culinar: pick(SPECIFICURI_CULINARE),
@@ -68,7 +68,7 @@ export function generateMockZone(): { rings: number[][][]; attributes: Record<st
     const dy = 0.15;
     return {
       rings: [[[x - dx, y - dy * 0.6], [x - dx * 0.4, y + dy], [x + dx, y + dy * 0.7], [x + dx * 0.8, y - dy], [x - dx, y - dy * 0.6]]],
-      attributes: { ObjectID: i + 1, nume: `Masivul ${masiv}` },
+      attributes: { ObjectId: i + 1, nume: `Masivul ${masiv}` },
     };
   });
 }
@@ -80,5 +80,5 @@ export function generateMockTrasee(): { paths: number[][][]; attributes: Record<
     { name: 'Zărnești – Cabana Curmătura', pts: [[25.29, 45.56], [25.25, 45.55], [25.24, 45.54]], dif: 'Ușor' },
     { name: 'Carnic – Lacul Bucura', pts: [[22.93, 45.4], [22.88, 45.37], [22.87, 45.36]], dif: 'Mediu' },
     { name: 'Durău – Vârful Toaca', pts: [[26.03, 46.99], [25.98, 46.98], [25.95, 46.97]], dif: 'Mediu' },
-  ].map((t, i) => ({ paths: [t.pts], attributes: { ObjectID: i + 1, nume: t.name, dificultate: t.dif } }));
+  ].map((t, i) => ({ paths: [t.pts], attributes: { ObjectId: i + 1, nume: t.name, dificultate: t.dif } }));
 }
