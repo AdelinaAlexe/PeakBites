@@ -13,10 +13,12 @@ import MapView from '@arcgis/core/views/MapView';
 import Search from '@arcgis/core/widgets/Search';
 import type { LayerSearchSourceProperties } from '@arcgis/core/widgets/Search/LayerSearchSource';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
+import FeatureFilter from '@arcgis/core/layers/support/FeatureFilter';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import Graphic from '@arcgis/core/Graphic';
 import Point from '@arcgis/core/geometry/Point';
 import Polyline from '@arcgis/core/geometry/Polyline';
+import type FeatureLayerView from '@arcgis/core/views/layers/FeatureLayerView';
 import * as route from '@arcgis/core/rest/route';
 import RouteParameters from '@arcgis/core/rest/support/RouteParameters';
 import FeatureSet from '@arcgis/core/rest/support/FeatureSet';
@@ -72,12 +74,13 @@ export class MapPage implements AfterViewInit, OnDestroy {
   private readonly snack = inject(MatSnackBar);
   private view?: MapView;
   private layers?: PeakLayers;
+  private localuriLayerView?: FeatureLayerView;
   private routeLayer?: GraphicsLayer;
   private routeStops: RouteStop[] = [];
 
-  readonly tipuri = TIPURI_LOCAL;
-  readonly specificuri = SPECIFICURI_CULINARE;
-  readonly masive = MASIVE;
+  readonly tipuri = signal<string[]>([...TIPURI_LOCAL]);
+  readonly specificuri = signal<string[]>([...SPECIFICURI_CULINARE]);
+  readonly masive = signal<string[]>([...MASIVE]);
   readonly maxAlt = MAX_ALTITUDINE;
 
   readonly panelOpen = signal(true);
@@ -178,7 +181,7 @@ export class MapPage implements AfterViewInit, OnDestroy {
         const p = g.geometry as Point;
         const a = hit.graphic.attributes;
         if (p && typeof p.longitude === 'number' && typeof p.latitude === 'number') {
-          this.addStop({ id: String(a['ObjectID'] ?? Date.now()), nume: String(a['nume'] ?? 'Local'), lon: p.longitude, lat: p.latitude, local: true });
+          this.addStop({ id: String(a[LOCAL_FIELDS.id] ?? Date.now()), nume: String(a['nume'] ?? 'Local'), lon: p.longitude, lat: p.latitude, local: true });
         }
       }
     });
@@ -187,13 +190,37 @@ export class MapPage implements AfterViewInit, OnDestroy {
   private async loadLocaluri(): Promise<void> {
     if (!this.layers) return;
     try {
-      const { features } = await this.layers.localuri.queryFeatures({ where: '1=1', outFields: ['*'], returnGeometry: true });
+      const layer = this.layers.localuri;
+      await layer.load();
+      await this.loadFilterOptions(layer);
+      const { features } = await layer.queryFeatures({ where: '1=1', outFields: ['*'], returnGeometry: true });
       this.localuri.set(features.flatMap((f) => {
         const p = f.geometry as Point;
         if (!p || typeof p.longitude !== 'number' || typeof p.latitude !== 'number') return [];
-        return [{ id: String(f.attributes['ObjectID']), nume: String(f.attributes['nume'] ?? 'Local'), lon: p.longitude, lat: p.latitude, local: true }];
+        return [{ id: String(f.attributes[LOCAL_FIELDS.id]), nume: String(f.attributes['nume'] ?? 'Local'), lon: p.longitude, lat: p.latitude, local: true }];
       }));
     } catch (e) { console.error('Nu s-au putut încărca localurile pentru traseu.', e); }
+  }
+
+  private async loadFilterOptions(layer: FeatureLayer): Promise<void> {
+    try {
+      const { features } = await layer.queryFeatures({
+        where: '1=1',
+        outFields: [LOCAL_FIELDS.tipLocal, LOCAL_FIELDS.specificCulinar, LOCAL_FIELDS.masiv],
+        returnGeometry: false,
+      });
+      const options = (field: string, fallback: readonly string[]) => {
+        const values = [...new Set(features
+          .map((feature) => feature.attributes[field])
+          .filter((value): value is string => typeof value === 'string' && value.trim().length > 0))];
+        return values.length ? values.sort((a, b) => a.localeCompare(b)) : [...fallback];
+      };
+      this.tipuri.set(options(LOCAL_FIELDS.tipLocal, TIPURI_LOCAL));
+      this.specificuri.set(options(LOCAL_FIELDS.specificCulinar, SPECIFICURI_CULINARE));
+      this.masive.set(options(LOCAL_FIELDS.masiv, MASIVE));
+    } catch (e) {
+      console.error('Nu s-au putut încărca valorile filtrelor din stratul localurilor.', e);
+    }
   }
 
   addLocalStop(id: string): void {
@@ -372,9 +399,9 @@ export class MapPage implements AfterViewInit, OnDestroy {
   private validate(f: LocalFilters): string | null {
     const alt = this.form.controls.altitudineMax;
     if (alt.invalid) return `Altitudinea maximă trebuie să fie un număr întreg între 0 și ${MAX_ALTITUDINE} m.`;
-    if (f.tipuri.some((t) => !(TIPURI_LOCAL as readonly string[]).includes(t))) return 'Tip de local invalid.';
-    if (f.specific && !(SPECIFICURI_CULINARE as readonly string[]).includes(f.specific)) return 'Specific culinar invalid.';
-    if (f.masiv && !(MASIVE as readonly string[]).includes(f.masiv)) return 'Masiv montan invalid.';
+    if (f.tipuri.some((t) => !this.tipuri().includes(t))) return 'Tip de local invalid.';
+    if (f.specific && !this.specificuri().includes(f.specific)) return 'Specific culinar invalid.';
+    if (f.masiv && !this.masive().includes(f.masiv)) return 'Masiv montan invalid.';
     return null;
   }
 
@@ -396,7 +423,9 @@ export class MapPage implements AfterViewInit, OnDestroy {
       return;
     }
 
-    await this.runQuery(this.layersService.buildDefinitionExpression(filters));
+    const expr = this.layersService.buildDefinitionExpression(filters);
+    console.log('Filter expr:', expr);
+    await this.runQuery(expr);
   }
 
   async resetFilters(): Promise<void> {
@@ -406,11 +435,21 @@ export class MapPage implements AfterViewInit, OnDestroy {
   }
 
   private async runQuery(expression: string): Promise<void> {
-    const layer: FeatureLayer = this.layers!.localuri;
-    layer.definitionExpression = expression;
+    const layer = this.layers!.localuri;
+    const view = this.view;
+    if (!view) {
+      this.status.set({ kind: 'error', text: 'Harta nu este pregătită pentru filtrare.' });
+      return;
+    }
+
+    const where = expression || '1=1';
+    layer.definitionExpression = where;
+    layer.refresh();
     this.loading.set(true);
     try {
-      const count = await layer.queryFeatureCount({ where: expression || '1=1' });
+      this.localuriLayerView ??= await view.whenLayerView(layer);
+      this.localuriLayerView.filter = new FeatureFilter({ where });
+      const count = await layer.queryFeatureCount({ where });
       this.status.set(
         count === 0
           ? { kind: 'empty', text: 'Niciun local găsit' }
@@ -418,7 +457,8 @@ export class MapPage implements AfterViewInit, OnDestroy {
       );
     } catch (e) {
       console.error(e);
-      this.status.set({ kind: 'error', text: 'Eroare la interogarea stratului. Încearcă din nou.' });
+      const details = e instanceof Error ? e.message : String(e);
+      this.status.set({ kind: 'error', text: `Eroare la filtrarea stratului: ${details}` });
     } finally {
       this.loading.set(false);
     }

@@ -42,7 +42,7 @@
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
           <mat-label>Tip local</mat-label>
           <mat-select id="filter-tip" formControlName="tipuri" multiple>
-            @for (t of tipuri; track t) {
+            @for (t of tipuri(); track t) {
               <mat-option [value]="t">{{ t }}</mat-option>
             }
           </mat-select>
@@ -52,7 +52,7 @@
           <mat-label>Specific culinar</mat-label>
           <mat-select id="filter-specific" formControlName="specific">
             <mat-option [value]="null">Oricare</mat-option>
-            @for (s of specificuri; track s) {
+            @for (s of specificuri(); track s) {
               <mat-option [value]="s">{{ s }}</mat-option>
             }
           </mat-select>
@@ -62,7 +62,7 @@
           <mat-label>Masiv montan</mat-label>
           <mat-select id="filter-masiv" formControlName="masiv">
             <mat-option [value]="null">Oricare</mat-option>
-            @for (m of masive; track m) {
+            @for (m of masive(); track m) {
               <mat-option [value]="m">{{ m }}</mat-option>
             }
           </mat-select>

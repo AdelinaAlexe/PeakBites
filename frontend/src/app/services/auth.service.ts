@@ -49,7 +49,8 @@ export class AuthService {
 
   /** Validates the session against the backend and refreshes the stored user. */
   me(): Observable<User> {
-    return this.http.get<User>(`${this.base}/me`).pipe(
+    return this.http.get<User | { user: User }>(`${this.base}/me`).pipe(
+      map((res) => ('user' in res ? res.user : res)),
       tap((user) => {
         this._user.set(user);
         localStorage.setItem(USER_KEY, JSON.stringify(user));
