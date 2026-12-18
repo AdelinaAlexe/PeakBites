@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 
-export type Rol = 'utilizator' | 'proprietar';
+export type Rol = 'utilizator' | 'proprietar' | 'admin';
 
 export interface User {
   id: string;

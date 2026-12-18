@@ -16,7 +16,7 @@ export const environment = {
   },
 
   /** Base URL of the Flask REST API. */
-  apiUrl: 'http://localhost:5000/api',
+  apiUrl: 'http://localhost:5001/api',
 
   /**
    * true  -> requests to `apiUrl` are answered locally by `mockApiInterceptor` (localStorage).

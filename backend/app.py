@@ -19,7 +19,8 @@ def create_app(firebase=None):
     app = Flask(__name__)
     app.config.from_object(Config)
 
-    CORS(app, resources={r'/api/*': {'origins': 'http://localhost:4200'}})
+    # ng serve can be opened as localhost or 127.0.0.1
+    CORS(app, resources={r'/api/*': {'origins': ['http://localhost:4200', 'http://127.0.0.1:4200']}})
     register_jwt_errors(JWTManager(app))
 
     # one shared instance, routes read it from current_app.extensions['firebase']

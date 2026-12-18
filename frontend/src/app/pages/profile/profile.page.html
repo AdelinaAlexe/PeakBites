@@ -15,8 +15,8 @@
           <span>{{ user.email }}</span>
         </div>
         <span class="role-chip" [class.owner]="user.rol === 'proprietar'">
-          <mat-icon>{{ user.rol === 'proprietar' ? 'storefront' : 'hiking' }}</mat-icon>
-          {{ user.rol === 'proprietar' ? 'Proprietar' : 'Utilizator' }}
+          <mat-icon>{{ user.rol === 'proprietar' ? 'storefront' : user.rol === 'admin' ? 'admin_panel_settings' : 'hiking' }}</mat-icon>
+          {{ user.rol === 'proprietar' ? 'Proprietar' : user.rol === 'admin' ? 'Administrator' : 'Utilizator' }}
         </span>
       </div>
       <button id="logout-btn" mat-stroked-button (click)="logout()">
