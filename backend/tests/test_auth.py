@@ -3,39 +3,15 @@
 Run from the backend folder:
     python -m unittest discover tests
 """
-import itertools
 import unittest
 from datetime import timedelta
 
 from flask_jwt_extended import create_access_token, decode_token
 
 from app import create_app
+from tests.fake_firebase import FakeFirebase
 from services.auth_service import hash_password
 from utils.decorators import role_required
-
-
-class FakeFirebase:
-    def __init__(self):
-        self.data = {}
-        self.ids = itertools.count(1)
-
-    def create(self, node, item):
-        item_id = f'id{next(self.ids)}'
-        self.data.setdefault(node, {})[item_id] = {k: v for k, v in item.items() if k != 'id'}
-        return item_id
-
-    def get_by_id(self, node, item_id):
-        item = self.data.get(node, {}).get(item_id)
-        return {**item, 'id': item_id} if item else None
-
-    def get_user_by_email(self, email):
-        for item_id, item in self.data.get('utilizatori', {}).items():
-            if item['email'] == email.strip().lower():
-                return {**item, 'id': item_id}
-        return None
-
-    def exists(self, node, item_id):
-        return item_id in self.data.get(node, {})
 
 
 class AuthTests(unittest.TestCase):
@@ -156,7 +132,7 @@ class AuthTests(unittest.TestCase):
 
     def test_me_for_deleted_user(self):
         token = self.register().json['token']
-        self.fb.data['utilizatori'].clear()
+        self.fb.root['utilizatori'].clear()
         res = self.client.get('/api/auth/me', headers=self.bearer(token))
         self.assertEqual(res.status_code, 401)
 

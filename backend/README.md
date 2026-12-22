@@ -35,7 +35,18 @@ Place the Firebase service account key at `backend/firebase-credentials.json` (n
 
 - `/api/auth` - register, login, session validation
 - `/api/localuri` - list, filter, owner edits
-- `/api/routes`, `/api/itineraries` - route optimization, saved itineraries, feed
+- `/api/itineraries` - saved itineraries, community feed, likes (routing is done in the frontend with ArcGIS)
+- `/api/preferences` - user preferences
 - `/api/reviews` - ratings and comments
 - `/api/admin` - proposal validation, role management
 - `/api/stats` - dashboard statistics
+
+## Tests
+
+```bash
+cd backend
+source venv/bin/activate
+python -m unittest discover tests
+```
+
+The tests use an in-memory database and do not touch Firebase.
