@@ -22,6 +22,10 @@ class Config:
     FIREBASE_DATABASE_URL = os.getenv('FIREBASE_DATABASE_URL')
 
     ARCGIS_API_KEY = os.getenv('ARCGIS_API_KEY')
+    ARCGIS_LOCALURI_URL = os.getenv(
+        'ARCGIS_LOCALURI_URL',
+        'https://services9.arcgis.com/uz9NXR5htfrPKwHg/arcgis/rest/services/Localuri_Montane/FeatureServer/0',
+    )
 
     REQUIRED = ['JWT_SECRET_KEY', 'FIREBASE_DATABASE_URL']
 

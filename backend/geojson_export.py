@@ -11,16 +11,14 @@ import json
 import math
 import os
 
-from models.constants import DIFICULTATI, MASIVE, MAX_ALTITUDINE, SPECIFICURI_CULINARE, TIPURI_LOCAL
+from models.constants import (
+    DIFICULTATI, LAT_RANGE, LNG_RANGE, MASIVE, MAX_ALTITUDINE, SPECIFICURI_CULINARE, TIPURI_LOCAL,
+)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 OUT_DIR = os.path.join(DATA_DIR, 'geojson')
 
-
-# Romania's bounding box, to catch swapped or mistyped coordinates
-LNG_RANGE = (20.2, 29.7)
-LAT_RANGE = (43.6, 48.3)
 
 ZONE_POINTS = 24
 

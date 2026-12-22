@@ -34,12 +34,12 @@ Place the Firebase service account key at `backend/firebase-credentials.json` (n
 ## API groups
 
 - `/api/auth` - register, login, session validation
-- `/api/localuri` - list, filter, owner edits
+- `/api/localuri` - local details, owner edits (synced to ArcGIS), proposals for new locals
 - `/api/itineraries` - saved itineraries, community feed, likes (routing is done in the frontend with ArcGIS)
 - `/api/preferences` - user preferences
 - `/api/reviews` - ratings and comments
-- `/api/admin` - proposal validation, role management
-- `/api/stats` - dashboard statistics
+- `/api/admin` - proposal approval (adds the local to ArcGIS and Firebase), rejection, roles, local owners
+- `/api/stats` - dashboard statistics (per massif, type, altitude, ratings)
 
 ## Tests
 

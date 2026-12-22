@@ -14,6 +14,10 @@ def firebase():
     return current_app.extensions['firebase']
 
 
+def arcgis():
+    return current_app.extensions['arcgis']
+
+
 def now_iso():
     return datetime.now(timezone.utc).isoformat()
 
