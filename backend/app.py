@@ -4,15 +4,19 @@ from flask_jwt_extended import JWTManager
 from werkzeug.exceptions import HTTPException
 
 from config import Config
+from routes.admin_routes import admin_bp
 from routes.auth_routes import auth_bp
 from routes.itinerary_routes import itineraries_bp
+from routes.localuri_routes import localuri_bp
 from routes.preferences_routes import preferences_bp
 from routes.review_routes import reviews_bp
+from routes.stats_routes import stats_bp
+from services.arcgis_service import ArcGISService
 from services.firebase_service import UTILIZATORI, FirebaseService
 
 
-def create_app(firebase=None):
-    """firebase: optional replacement for FirebaseService (used by the tests)."""
+def create_app(firebase=None, arcgis=None):
+    """firebase, arcgis: optional replacements for the real services (used by the tests)."""
     if firebase is None:
         Config.validate()
 
@@ -25,8 +29,9 @@ def create_app(firebase=None):
 
     # one shared instance, routes read it from current_app.extensions['firebase']
     app.extensions['firebase'] = firebase or FirebaseService()
+    app.extensions['arcgis'] = arcgis or ArcGISService()
 
-    for blueprint in (auth_bp, reviews_bp, itineraries_bp, preferences_bp):
+    for blueprint in (auth_bp, reviews_bp, itineraries_bp, preferences_bp, localuri_bp, admin_bp, stats_bp):
         app.register_blueprint(blueprint)
 
     @app.get('/api/health')
