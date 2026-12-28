@@ -1,0 +1,97 @@
+<main class="panel-page">
+  <header>
+    <h1>Panou Proprietar</h1>
+    <p>Trimite propuneri și gestionează localurile tale.</p>
+  </header>
+
+  @if (error()) { <p class="message error" role="alert">{{ error() }}</p> }
+  @if (notice()) { <p class="message success" role="status">{{ notice() }}</p> }
+
+  <section class="card">
+    <h2>Propune un local nou</h2>
+    <form [formGroup]="proposalForm" (ngSubmit)="submitProposal()" class="form-grid">
+      <mat-form-field appearance="outline"><mat-label>Nume</mat-label><input matInput formControlName="nume" /></mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Tip local</mat-label>
+        <mat-select formControlName="tip_local">
+          @for (tip of tipuriLocal; track tip) { <mat-option [value]="tip">{{ tip }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Specific culinar</mat-label>
+        <mat-select formControlName="specific_culinar">
+          @for (specific of specificuriCulinare; track specific) { <mat-option [value]="specific">{{ specific }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Masiv</mat-label>
+        <mat-select formControlName="masiv">
+          @for (masiv of masive; track masiv) { <mat-option [value]="masiv">{{ masiv }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Altitudine (m)</mat-label><input matInput type="number" formControlName="altitudine" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Latitudine</mat-label><input matInput type="number" step="any" formControlName="lat" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Longitudine</mat-label><input matInput type="number" step="any" formControlName="lng" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Program</mat-label><input matInput formControlName="program" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Preț mediu (lei)</mat-label><input matInput type="number" formControlName="pret_mediu" /></mat-form-field>
+      <button mat-flat-button type="submit" [disabled]="busy()">Trimite propunerea</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Propunerile mele</h2>
+    @if (loading()) { <p>Se încarcă…</p> }
+    @for (proposal of proposals(); track proposal.id) {
+      <article class="item">
+        <div><h3>{{ proposal.nume }}</h3><p>{{ proposal.tip_local }} · {{ proposal.masiv }}</p></div>
+        <span class="status">{{ proposal.status }}</span>
+      </article>
+    } @empty {
+      @if (!loading()) { <p>Nu ai trimis încă propuneri.</p> }
+    }
+  </section>
+
+  <section class="card">
+    <h2>Localurile mele</h2>
+    @if (loading()) { <p>Se încarcă…</p> }
+    @for (local of locals(); track local.id) {
+      <article class="item local-item">
+        <div class="item-heading"><div><h3>{{ local.nume }}</h3><p>{{ local.tip_local }} · {{ local.masiv }}</p></div>
+          <button mat-stroked-button type="button" (click)="startEdit(local)">Editează</button>
+        </div>
+        @if (editingId() === local.id) {
+          <form [formGroup]="editForm" (ngSubmit)="saveEdit(local.id)" class="form-grid">
+            <mat-form-field appearance="outline"><mat-label>Nume</mat-label><input matInput formControlName="nume" /></mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Tip local</mat-label>
+              <mat-select formControlName="tip_local">
+                @for (tip of tipuriLocal; track tip) { <mat-option [value]="tip">{{ tip }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Specific culinar</mat-label>
+              <mat-select formControlName="specific_culinar">
+                @for (specific of specificuriCulinare; track specific) { <mat-option [value]="specific">{{ specific }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Masiv</mat-label>
+              <mat-select formControlName="masiv">
+                @for (masiv of masive; track masiv) { <mat-option [value]="masiv">{{ masiv }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Altitudine (m)</mat-label><input matInput type="number" formControlName="altitudine" /></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Latitudine</mat-label><input matInput type="number" step="any" formControlName="lat" /></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Longitudine</mat-label><input matInput type="number" step="any" formControlName="lng" /></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Program</mat-label><input matInput formControlName="program" /></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Preț mediu (lei)</mat-label><input matInput type="number" formControlName="pret_mediu" /></mat-form-field>
+            <div class="form-actions"><button mat-flat-button type="submit" [disabled]="busy()">Salvează</button>
+              <button mat-button type="button" (click)="cancelEdit()">Anulează</button></div>
+          </form>
+        }
+      </article>
+    } @empty {
+      @if (!loading()) { <p>Nu ai localuri alocate încă.</p> }
+    }
+  </section>
+</main>

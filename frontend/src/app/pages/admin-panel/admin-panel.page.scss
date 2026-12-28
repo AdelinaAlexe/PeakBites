@@ -1,0 +1,19 @@
+:host { display: block; min-height: 100%; background: linear-gradient(160deg, #eef6f0, #fdf6ec); }
+.panel-page { max-width: 860px; margin: 0 auto; padding: 24px 16px 36px; display: grid; gap: 16px; }
+header h1 { margin: 0 0 4px; color: #1f3d2b; font: 700 28px Outfit, Roboto, sans-serif; }
+header p, .proposal p { margin: 0; color: var(--pb-muted); }
+.card { padding: 18px; border-radius: 18px; background: rgba(255,255,255,.92); box-shadow: 0 8px 24px rgba(20,40,30,.08); }
+.card h2 { margin: 0 0 14px; color: #1f3d2b; font: 600 19px Outfit, Roboto, sans-serif; }
+.proposal { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(31,61,43,.1); }
+.proposal h3 { margin: 0 0 4px; }
+.proposal small { display: inline-block; margin-top: 5px; color: var(--pb-muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.assign-form { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(240px, 2fr) auto; gap: 12px; align-items: start; }
+.assign-form button { min-height: 48px; }
+.message { margin: 0; padding: 10px 12px; border-radius: 10px; }
+.error { color: #a12a1e; background: rgba(192,57,43,.1); }
+.success { color: #1f5e3a; background: rgba(46,125,80,.12); }
+@media (max-width: 620px) {
+  .proposal { align-items: flex-start; flex-direction: column; }
+  .assign-form { grid-template-columns: 1fr; gap: 0; }
+}

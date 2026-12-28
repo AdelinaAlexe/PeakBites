@@ -22,6 +22,16 @@
       <button id="logout-btn" mat-stroked-button (click)="logout()">
         <mat-icon>logout</mat-icon> Logout
       </button>
+      @if (user.rol === 'proprietar') {
+        <button mat-flat-button routerLink="/proprietar">
+          <mat-icon>storefront</mat-icon> Panou Proprietar
+        </button>
+      }
+      @if (user.rol === 'admin') {
+        <button mat-flat-button routerLink="/admin">
+          <mat-icon>admin_panel_settings</mat-icon> Panou Admin
+        </button>
+      }
     </section>
 
     <section class="card" aria-labelledby="prefs-title">

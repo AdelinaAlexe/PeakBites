@@ -9,9 +9,10 @@
 import { HttpErrorResponse, HttpEvent, HttpInterceptorFn, HttpRequest, HttpResponse } from '@angular/common/http';
 import { Observable, delay, mergeMap, of, throwError, timer } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Itinerary, NewItinerary, Preferences, Review, ReviewTarget, Rol, User } from '../models/api.models';
-import { MAX_ALTITUDINE } from '../models/local.model';
+import { Itinerary, NewItinerary, Preferences, Review, ReviewTarget, Rol, Stats, User } from '../models/api.models';
+import { MASIVE, MAX_ALTITUDINE, TIPURI_LOCAL } from '../models/local.model';
 import { base64UrlEncode, decodeJwt } from '../services/jwt.util';
+import { generateMockLocaluri } from '../services/mock-data';
 
 const DB_KEY = 'pb_mock_db';
 const LATENCY_MS = 300;
@@ -137,6 +138,37 @@ function isNullableNumberIn(v: unknown, min: number, max: number): boolean {
   return v === null || (typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max);
 }
 
+const ALTITUDINI: [string, number, number][] = [['<1000', 0, 1000], ['1000-1500', 1000, 1500], ['1500-2000', 1500, 2000], ['>2000', 2000, 10000]];
+
+function computeStats(db: MockDb): Stats {
+  const localuri = generateMockLocaluri().map((p) => ({ ...p.attributes, id: String(p.attributes.ObjectId) }));
+  const reviewsOf = (id: string) => db.reviews.filter((r) => r.target_type === 'local' && r.target_id === id);
+  const rate = (reviews: Review[]) => ({
+    medie: reviews.length ? Math.round((reviews.reduce((s, r) => s + r.nota, 0) / reviews.length) * 10) / 10 : 0,
+    total: reviews.length,
+  });
+  const count = <K extends string>(keys: readonly K[], pick: (l: (typeof localuri)[number]) => string | null) =>
+    Object.fromEntries(keys.map((k) => [k, localuri.filter((l) => pick(l) === k).length])) as Record<string, number>;
+  const bucket = (alt: number) => ALTITUDINI.find(([, lo, hi]) => alt >= lo && alt < hi)?.[0] ?? null;
+
+  const top = localuri
+    .map((l) => ({ id: l.id, nume: l.nume, masiv: l.masiv, ...rate(reviewsOf(l.id)) }))
+    .filter((l) => l.total > 0)
+    .sort((a, b) => b.medie - a.medie || b.total - a.total)
+    .slice(0, 5);
+
+  return {
+    total_localuri: localuri.length,
+    total_recenzii: localuri.reduce((s, l) => s + reviewsOf(l.id).length, 0),
+    altitudine_medie: Math.round(localuri.reduce((s, l) => s + l.altitudine, 0) / localuri.length),
+    pe_masiv: count(MASIVE, (l) => l.masiv),
+    pe_tip: count(TIPURI_LOCAL, (l) => l.tip_local),
+    pe_altitudine: count(ALTITUDINI.map(([k]) => k), (l) => bucket(l.altitudine)),
+    rating_pe_masiv: Object.fromEntries(MASIVE.map((m) => [m, rate(localuri.filter((l) => l.masiv === m).flatMap((l) => reviewsOf(l.id)))])),
+    top_localuri: top,
+  };
+}
+
 // ---------------------------------------------------------------- interceptor
 
 export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
@@ -178,7 +210,7 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
   }
 
   if (method === 'GET' && path === '/auth/me') {
-    return me ? ok(publicUser(me)) : unauthorized();
+    return me ? ok({ user: publicUser(me) }) : unauthorized();
   }
 
   // ---- REVIEWS
@@ -198,8 +230,12 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
         (nota as number) < 1 || (nota as number) > 5 || comentariu.length < 3 || comentariu.length > 500) {
         return fail(400, 'Recenzie invalidă (nota 1–5, comentariu 3–500 caractere).');
       }
+      const targetId = String(body['target_id']);
+      if (db.reviews.some((r) => r.target_type === type && r.target_id === targetId && r.user_id === me.id)) {
+        return fail(409, 'Ai adăugat deja o recenzie aici.');
+      }
       const review: Review = {
-        id: `r${++db.seq}`, target_type: type, target_id: String(body['target_id']), user_id: me.id, user_nume: me.nume,
+        id: `r${++db.seq}`, target_type: type, target_id: targetId, user_id: me.id, user_nume: me.nume,
         nota: nota as number, comentariu, created_at: new Date().toISOString(),
       };
       db.reviews.push(review);
@@ -268,6 +304,23 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
     delete db.likes[id];
     saveDb(db);
     return ok({});
+  }
+
+  if (method === 'PATCH' && itineraryMatch) {
+    if (!me) return unauthorized();
+    const id = decodeURIComponent(itineraryMatch[1]);
+    const it = db.itineraries.find((item) => item.id === id);
+    if (!it) return fail(404, 'Traseul nu există.');
+    if (it.autor.id !== me.id) return fail(403, 'Nu poți modifica acest traseu.');
+    if (typeof body['public'] !== 'boolean') return fail(400, "Câmpul 'public' trebuie să fie true sau false.");
+    it.public = body['public'];
+    saveDb(db);
+    return ok(toItinerary(db, it, uid));
+  }
+
+  // ---- STATS (same computation as backend/routes/stats_routes.py, on the mock map locals)
+  if (method === 'GET' && path === '/stats') {
+    return ok(computeStats(db));
   }
 
   // ---- PREFERENCES

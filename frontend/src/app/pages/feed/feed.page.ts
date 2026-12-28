@@ -93,6 +93,17 @@ export class FeedPage {
     });
   }
 
+  togglePublic(it: Itinerary): void {
+    const next = !it.public;
+    this.itineraries.setPublic(it.id, next).subscribe({
+      next: (updated) => {
+        this.patch(it.id, { public: updated.public });
+        this.snack.open(updated.public ? 'Traseul este acum public în Feed.' : 'Traseul a fost ascuns din Feed.', 'OK', { duration: 2500 });
+      },
+      error: (e) => this.snack.open(apiErrorMessage(e, 'Vizibilitatea nu a putut fi schimbată.'), 'OK', { duration: 3000 }),
+    });
+  }
+
   toggleReviews(it: Itinerary): void {
     if (this.expandedId() === it.id) {
       this.expandedId.set(null);

@@ -22,5 +22,5 @@ export const environment = {
    * true  -> requests to `apiUrl` are answered locally by `mockApiInterceptor` (localStorage).
    * false -> requests go to the real Flask backend.
    */
-  useMockApi: true,
+  useMockApi: false,
 };

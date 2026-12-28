@@ -17,23 +17,26 @@
   z-index: 10;
 }
 
+// Top-left corner is reserved for the ArcGIS Search widget + zoom buttons,
+// so the route button sits bottom-left (above the attribution bar) and the panel opens above it.
 .route-toggle {
   position: absolute;
-  top: 15px;
+  bottom: 32px;
   left: 15px;
   z-index: 10;
 }
 
 .route-panel {
   position: absolute;
-  top: 80px;
+  bottom: 96px;
   left: 15px;
   z-index: 10;
   display: flex;
   flex-direction: column;
   gap: 10px;
   width: 340px;
-  max-height: calc(100% - 100px);
+  // never taller than the space below the search + zoom stack (~150px from the top)
+  max-height: calc(100% - 250px);
   overflow-y: auto;
   padding: 16px;
   box-sizing: border-box;
@@ -145,6 +148,6 @@
     width: auto;
     max-height: 60%;
   }
-  .route-panel { top: 70px; bottom: auto; left: 12px; width: min(340px, calc(100% - 24px)); max-height: 48%; }
+  .route-panel { top: auto; bottom: 80px; left: 12px; width: min(340px, calc(100% - 24px)); max-height: 48%; }
   .route-toggle { top: auto; bottom: 14px; left: 12px; }
 }

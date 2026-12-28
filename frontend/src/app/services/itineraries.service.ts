@@ -25,6 +25,11 @@ export class ItinerariesService {
     return this.http.delete<void>(`${this.base}/${encodeURIComponent(id)}`);
   }
 
+  /** Publishes the itinerary in the community feed (`true`) or hides it again (`false`). */
+  setPublic(id: string, isPublic: boolean): Observable<Itinerary> {
+    return this.http.patch<Itinerary>(`${this.base}/${encodeURIComponent(id)}`, { public: isPublic });
+  }
+
   toggleLike(id: string): Observable<LikeResponse> {
     return this.http.post<LikeResponse>(`${this.base}/${encodeURIComponent(id)}/like`, {});
   }

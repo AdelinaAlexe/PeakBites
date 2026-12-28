@@ -74,6 +74,15 @@
             <mat-icon>{{ expandedId() === it.id ? 'expand_less' : 'rate_review' }}</mat-icon> Recenzii
           </button>
           @if (tab() === 'mine') {
+            <button
+              [id]="'public-' + it.id"
+              mat-button
+              (click)="togglePublic(it)"
+              [attr.aria-pressed]="it.public"
+              [attr.aria-label]="it.public ? 'Ascunde traseul din Feed' : 'Publică traseul în Feed'"
+            >
+              <mat-icon>{{ it.public ? 'public' : 'public_off' }}</mat-icon> {{ it.public ? 'Public' : 'Privat' }}
+            </button>
             <button [id]="'delete-' + it.id" mat-button color="warn" (click)="deleteItinerary(it)">
               <mat-icon>delete</mat-icon> Șterge
             </button>

@@ -20,6 +20,7 @@ export class BottomNav {
   readonly items: NavItem[] = [
     { path: '/harta', label: 'Hartă', icon: 'map' },
     { path: '/feed', label: 'Feed', icon: 'dynamic_feed' },
+    { path: '/statistici', label: 'Statistici', icon: 'insights' },
     { path: '/profil', label: 'Profil', icon: 'person' },
   ];
 }

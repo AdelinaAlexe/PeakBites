@@ -102,6 +102,33 @@ export interface ApiError {
   error: string;
 }
 
+// ---------------- GET /api/stats (backend/routes/stats_routes.py)
+
+export interface RatingSummary {
+  medie: number;
+  total: number;
+}
+
+export interface TopLocal extends RatingSummary {
+  id: string;
+  nume: string;
+  masiv: string;
+}
+
+/** Every category is always present (0 when empty), in the backend's fixed order. */
+export interface Stats {
+  total_localuri: number;
+  total_recenzii: number;
+  altitudine_medie: number;
+  pe_masiv: Record<string, number>;
+  pe_tip: Record<string, number>;
+  /** Keys: '<1000', '1000-1500', '1500-2000', '>2000'. */
+  pe_altitudine: Record<string, number>;
+  rating_pe_masiv: Record<string, RatingSummary>;
+  /** Top 5 locals by average rating (only locals with at least one review). */
+  top_localuri: TopLocal[];
+}
+
 export function apiErrorMessage(err: unknown, fallback = 'A apărut o eroare. Încearcă din nou.'): string {
   if (err instanceof HttpErrorResponse) {
     if (err.status === 0) return 'Serverul nu răspunde. Verifică conexiunea sau backend-ul.';

@@ -15,7 +15,7 @@ import { Rol, apiErrorMessage } from '../../models/api.models';
 import { MAX_ALTITUDINE, SPECIFICURI_CULINARE } from '../../models/local.model';
 import { AuthService } from '../../services/auth.service';
 import { PreferencesService } from '../../services/preferences.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 const MAX_BUGET = 10000;
 const ROUTE_TEMP_KEY = 'pb_pending_route';
@@ -38,6 +38,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
     MatSnackBarModule,
     MatTabsModule,
     MatProgressBarModule,
+    RouterLink,
   ],
   templateUrl: './profile.page.html',
   styleUrl: './profile.page.scss',

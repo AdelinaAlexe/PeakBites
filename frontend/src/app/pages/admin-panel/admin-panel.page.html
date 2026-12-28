@@ -1,0 +1,48 @@
+<main class="panel-page">
+  <header>
+    <h1>Panou Admin</h1>
+    <p>Procesează propunerile și alocă localuri proprietarilor.</p>
+  </header>
+
+  @if (error()) { <p class="message error" role="alert">{{ error() }}</p> }
+  @if (notice()) { <p class="message success" role="status">{{ notice() }}</p> }
+
+  <section class="card">
+    <h2>Propuneri localuri</h2>
+    @if (loading()) { <p>Se încarcă…</p> }
+    @for (proposal of proposals(); track proposal.id) {
+      <article class="proposal">
+        <div>
+          <h3>{{ proposal.nume }}</h3>
+          <p>{{ proposal.tip_local }} · {{ proposal.masiv }} · {{ proposal.owner_nume ?? 'Proprietar necunoscut' }}</p>
+          <small>{{ proposal.specific_culinar }} · {{ proposal.altitudine }} m</small>
+        </div>
+        <div class="actions">
+          <button mat-flat-button type="button" [disabled]="busyId() !== null" (click)="approve(proposal)">Aprobă</button>
+          <button mat-stroked-button type="button" [disabled]="busyId() !== null" (click)="reject(proposal)">Respinge</button>
+        </div>
+      </article>
+    } @empty {
+      @if (!loading()) { <p>Nu există propuneri de procesat.</p> }
+    }
+  </section>
+
+  <section class="card">
+    <h2>Alocă proprietar unui local</h2>
+    <form [formGroup]="assignForm" (ngSubmit)="assignOwner()" class="assign-form">
+      <mat-form-field appearance="outline">
+        <mat-label>ID local</mat-label>
+        <input matInput formControlName="local_id" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Proprietar</mat-label>
+        <mat-select formControlName="owner_id">
+          @for (owner of owners(); track owner.id) {
+            <mat-option [value]="owner.id">{{ owner.nume }} · {{ owner.email }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <button mat-flat-button type="submit" [disabled]="assigning()">Alocă</button>
+    </form>
+  </section>
+</main>

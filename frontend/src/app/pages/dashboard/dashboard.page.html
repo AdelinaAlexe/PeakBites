@@ -1,0 +1,78 @@
+<div class="stats-page">
+  <header class="hero">
+    <h1>Statistici PeakBites</h1>
+    <p>Imaginea de ansamblu a localurilor montane și a recenziilor din comunitate.</p>
+  </header>
+
+  @if (loading()) {
+    <div class="state" role="status" aria-live="polite">
+      <mat-spinner diameter="42" />
+      <span>Se încarcă statisticile…</span>
+    </div>
+  } @else if (error()) {
+    <div class="state error" role="alert">
+      <mat-icon>cloud_off</mat-icon>
+      <span>{{ error() }}</span>
+      <button id="stats-retry" mat-flat-button (click)="load()"><mat-icon>refresh</mat-icon> Reîncearcă</button>
+    </div>
+  }
+
+  @if (stats(); as s) {
+    <section class="kpis" aria-label="Indicatori principali">
+      <article class="kpi">
+        <mat-icon>restaurant</mat-icon>
+        <div><strong>{{ s.total_localuri }}</strong><span>Localuri montane</span></div>
+      </article>
+      <article class="kpi">
+        <mat-icon>rate_review</mat-icon>
+        <div><strong>{{ s.total_recenzii }}</strong><span>Recenzii</span></div>
+      </article>
+      <article class="kpi">
+        <mat-icon>star</mat-icon>
+        <div><strong>{{ hasRatings() ? ratingGeneral().toFixed(1) : '–' }}</strong><span>Rating mediu general</span></div>
+      </article>
+      <article class="kpi">
+        <mat-icon>height</mat-icon>
+        <div><strong>{{ s.altitudine_medie }} m</strong><span>Altitudine medie</span></div>
+      </article>
+    </section>
+
+    <section class="charts">
+      <article class="chart-card wide">
+        <h2><mat-icon>terrain</mat-icon> Localuri pe masive</h2>
+        <div class="canvas-box"><canvas #masivChart aria-label="Grafic: numărul de localuri pe masiv" role="img"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2><mat-icon>storefront</mat-icon> Tipuri de local</h2>
+        <div class="canvas-box"><canvas #tipChart aria-label="Grafic: distribuția pe tipuri de local" role="img"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2><mat-icon>landscape</mat-icon> Altitudine</h2>
+        <div class="canvas-box"><canvas #altChart aria-label="Grafic: localuri pe intervale de altitudine" role="img"></canvas></div>
+      </article>
+
+      <article class="chart-card wide">
+        <h2><mat-icon>star_half</mat-icon> Rating mediu pe masiv</h2>
+        @if (!hasRatings()) {
+          <p class="hint">Încă nu există recenzii — graficul se completează pe măsură ce utilizatorii lasă note.</p>
+        }
+        <div class="canvas-box"><canvas #ratingChart aria-label="Grafic: nota medie pe masiv" role="img"></canvas></div>
+      </article>
+    </section>
+
+    <section class="chart-card top" aria-labelledby="top-title">
+      <h2 id="top-title"><mat-icon>emoji_events</mat-icon> Top localuri</h2>
+      @for (l of s.top_localuri; track l.id; let i = $index) {
+        <div class="top-row">
+          <span class="rank">{{ i + 1 }}</span>
+          <div class="top-name"><strong>{{ l.nume }}</strong><small>{{ l.masiv }}</small></div>
+          <span class="top-score"><mat-icon>star</mat-icon> {{ l.medie.toFixed(1) }} <small>({{ l.total }})</small></span>
+        </div>
+      } @empty {
+        <p class="hint">Niciun local nu are încă recenzii.</p>
+      }
+    </section>
+  }
+</div>
